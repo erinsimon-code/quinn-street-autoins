@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #1e3a5f; /* Deep Navy: nav, headings, dark sections */
+  --cta: #c2410c; /* Burnt Orange: buttons / CTA */
+  --cta-hover: #9a3412;
+  --amber: #fdba74; /* Soft Amber: ONLY on navy backgrounds */
+  --paper: #f7f9fc; /* page background */
+  --card: #ffffff;
+  --ink: #0f172a; /* body text */
+  --muted: #475569;
+  --line: #e2e8f0; /* borders */
+  --danger: #b91c1c;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-amber: var(--amber);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-danger: var(--danger);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-jakarta), var(--font-inter), -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  color: var(--navy);
+}
+
+/* Headings on navy sections stay white */
+.on-navy h1, .on-navy h2, .on-navy h3, .on-navy h4 {
+  color: #ffffff;
+}
+
+/* Line-height helpers */
+.lh-snug { line-height: 1.25; }
+.lh-body { line-height: 1.65; }
+.lh-loose { line-height: 1.8; }
+
+/* Glass-style cards (light backgrounds) */
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 16px rgba(30, 58, 95, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+}
+
+.glass-card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(30, 58, 95, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Navy nav bar */
+.glass-nav {
+  background: rgba(30, 58, 95, 0.96);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Buttons: every button has white text on burnt orange (or white on navy) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--cta);
+  color: #ffffff;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 14px;
+  border: 0;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 14px rgba(194, 65, 12, 0.25);
+}
+
+.btn-primary:hover {
+  background: var(--cta-hover);
+  color: #ffffff;
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Secondary button for navy backgrounds: white text, white outline */
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: #ffffff;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  transition: background 0.2s ease;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+/* Text links on light backgrounds */
+.link-navy {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+
+.link-navy:hover {
+  color: var(--cta-hover);
+}
+
+/* Form controls */
+.field-label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.2);
+}
+
+.field-input.has-error {
+  border-color: var(--danger);
+}
+
+.field-error {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--danger);
+}
+
+.field-help {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.check-box {
+  accent-color: var(--navy);
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* Legal / long-form pages */
+.legal h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 2.25rem 0 0.75rem;
+}
+
+.legal h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.legal p {
+  color: var(--ink);
+  line-height: 1.7;
+  margin-bottom: 0.9rem;
+}
+
+.legal ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.legal li {
+  color: var(--ink);
+  line-height: 1.7;
+  margin-bottom: 0.35rem;
+}
+
+.legal a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+
+.legal a:hover {
+  color: var(--cta-hover);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 58, 95, 0.25);
+  border-radius: 3px;
+}
+
+/* Verify page card accent bar */
+.verify-card {
+  position: relative;
+}
+
+.verify-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+  background: var(--navy);
+}
